@@ -88,7 +88,7 @@ dl{margin:34px 0 0;display:grid;gap:18px}dt{color:#e6cfe9}dd{margin:0;font:800 3
 form,#done{background:var(--bg);color:var(--ink);padding:clamp(20px,3vw,38px);display:grid;gap:16px;align-content:start}
 label{font-weight:700;display:grid;gap:6px}input,select,textarea{font:16px Figtree,sans-serif;width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}textarea{min-height:120px;resize:vertical}
 .err{color:light-dark(#b8124f,#ff9fc0);font-weight:700}.err:empty{display:none}#msg{white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--line);padding:14px}#done h3{font-size:36px}
-footer{background:var(--plum);color:#fff;padding:0 0 92px}.strip{display:flex;height:14px}.strip i{flex:1}footer div+div{padding:26px var(--pad) 0;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.soc{display:flex;flex-wrap:wrap;gap:4px 22px}.soc a{color:#fff;text-underline-offset:4px}footer{background:var(--plum);color:#fff;padding:0 0 92px}.strip{display:flex;height:14px}.strip i{flex:1}footer div+div{padding:26px var(--pad) 0;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 .wa.off{visibility:hidden}.wa{position:fixed;right:16px;bottom:16px;z-index:6;background:#0b7a45;color:#fff;border-color:#fff}
 </style>
 <section class="band" id="contact"><div><h2 class="h">What do you need done?</h2><p>Every enquiry is read first. We then reply with questions or a quotation on WhatsApp or email.</p>
@@ -101,7 +101,7 @@ footer{background:var(--plum);color:#fff;padding:0 0 92px}.strip{display:flex;he
 <div class="err" id="err" role="alert"></div><button class="btn" type="submit">Prepare my enquiry</button></form>
 <div id="done" hidden tabindex="-1"><h3>Your enquiry is ready to send</h3><p>Choose how to send it. The message opens already written.</p><div id="msg"></div><div class="acts"><a class="btn" id="swa">Send on WhatsApp</a><a class="btn line" id="sem">Send by email</a></div><div><button class="btn line" id="edit" type="button">Change details</button></div></div>
 </section></main>
-<footer><div class="strip" aria-hidden="true"><i style="background:#b8124f"></i><i style="background:#f5b700"></i><i style="background:#0b6e74"></i><i style="background:#ef5a29"></i><i style="background:#2b2f8f"></i></div><div><strong>HEMAK Group, Ahmedabad, Gujarat</strong><span>© 2026 HEMAK Group</span></div></footer>
+<footer><div class="strip" aria-hidden="true"><i style="background:#b8124f"></i><i style="background:#f5b700"></i><i style="background:#0b6e74"></i><i style="background:#ef5a29"></i><i style="background:#2b2f8f"></i></div><div><strong>HEMAK Group, Ahmedabad, Gujarat</strong><div class="soc" role="group" aria-label="HEMAK Group on social media"><a href="https://www.facebook.com/hemakgroup" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/hemakgroup/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/hemakgroup/" target="_blank" rel="noopener">LinkedIn</a></div><span>© 2026 HEMAK Group</span></div></footer>
 <a class="btn wa off" id="wa" href="https://wa.me/917487848585?text=Hello%20HEMAK%20Group%2C%20I%20have%20an%20enquiry.">WhatsApp</a>
 <script>{
 const cols=[...document.querySelectorAll('.col')];
