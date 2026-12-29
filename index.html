@@ -93,6 +93,7 @@ label{font-weight:700;display:grid;gap:6px}input,select,textarea{font:16px Figtr
 <form id="form" novalidate>
 <label for="name">Your name<input id="name" name="name" autocomplete="name"></label>
 <label for="mobile">Mobile number<input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel"></label>
+<label for="email">Email (optional)<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>
 <label for="dept">Which business?<select id="dept" name="dept"><option>IT &amp; Technology</option><option>Real Estate &amp; Construction</option><option>Travels &amp; Roadways</option><option>Marketing</option><option>Business Consulting</option><option>Not sure</option></select></label>
 <label for="need">What do you need?<textarea id="need" name="need"></textarea></label>
 <p style="font-size:15px;margin:0">We save these details so that we can reply to your enquiry.</p><div class="err" id="err" role="alert"></div><button class="btn" type="submit" id="send">Send enquiry</button></form>
@@ -110,16 +111,16 @@ const io=new IntersectionObserver(e=>document.getElementById('wa').classList.tog
 <script>{
 const $=i=>document.getElementById(i);
 $('form').onsubmit=async e=>{e.preventDefault();if($('send').disabled)return;
-const n=$('name').value.trim(),m=$('mobile').value.trim(),w=$('need').value.trim(),digits=m.replace(/\D/g,'');
-const bad=!n?['name','Enter your name.']:digits.length<10||digits.length>13?['mobile','Enter a mobile number with at least 10 digits.']:!w?['need','Write a line about what you need.']:null;
+const n=$('name').value.trim(),m=$('mobile').value.trim(),w=$('need').value.trim(),ml=$('email').value.trim(),digits=m.replace(/\D/g,'');
+const bad=!n?['name','Enter your name.']:digits.length<10||digits.length>13?['mobile','Enter a mobile number with at least 10 digits.']:ml&&!/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(ml)?['email','Check the email address, or leave it empty.']:!w?['need','Write a line about what you need.']:null;
 $('err').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return}
-const t=`Enquiry for ${$('dept').value}\nName: ${n}\nMobile: ${m}\n\n${w}`;
+const t=`Enquiry for ${$('dept').value}\nName: ${n}\nMobile: ${m}${ml?'\nEmail: '+ml:''}\n\n${w}`;
 $('msg').textContent=t;$('swa').href='https://wa.me/917487848585?text='+encodeURIComponent(t);
 $('sem').href='mailto:info@hemak.in?subject='+encodeURIComponent('Enquiry for '+$('dept').value)+'&body='+encodeURIComponent(t);
 const bro=()=>{$('bro').innerHTML='<p style="margin-bottom:12px">You can now download our brochure.</p><a class="btn line" href="HEMAK-Group-Brochure.pdf" download>Download brochure (PDF)</a>'};$('bro').innerHTML='';
 const btn=$('send');btn.disabled=true;btn.textContent='Sending...';let ok=false;
 const c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
-try{const r=await fetch('https://script.google.com/macros/s/AKfycbz_YUiUJpMd5TVC_h2FYjDHPUedYROtVoujvBstMwXLdCjgPH-tKyEqqTG1QLhqxpua/exec',{method:'POST',signal:c.signal,body:new URLSearchParams({site:'HEMAK Group',service:$('dept').value,name:n,mobile:m,need:w})});ok=(await r.json()).ok===true}catch(_){}
+try{const r=await fetch('https://script.google.com/macros/s/AKfycbz_YUiUJpMd5TVC_h2FYjDHPUedYROtVoujvBstMwXLdCjgPH-tKyEqqTG1QLhqxpua/exec',{method:'POST',signal:c.signal,body:new URLSearchParams({site:'HEMAK Group',service:$('dept').value,name:n,mobile:m,email:ml,need:w})});ok=(await r.json()).ok===true}catch(_){}
 clearTimeout(tm);btn.disabled=false;btn.textContent='Send enquiry';
 $('dt').textContent=ok?'Thank you. Your enquiry is sent.':'Your enquiry is not sent yet';
 $('dp').textContent=ok?'We will contact you on your mobile number. This is what you sent:':'We could not send it from here. Please use WhatsApp or email. The message opens already written.';
