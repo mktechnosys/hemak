@@ -93,7 +93,7 @@ label{font-weight:700;display:grid;gap:6px}input,select,textarea{font:16px Figtr
 <form id="form" novalidate>
 <label for="name">Your name<input id="name" name="name" autocomplete="name"></label>
 <label for="mobile">Mobile number<input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel"></label>
-<label for="email">Email (optional)<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>
+<label for="email">Email<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>
 <label for="dept">Which business?<select id="dept" name="dept"><option>IT &amp; Technology</option><option>Real Estate &amp; Construction</option><option>Travels &amp; Roadways</option><option>Marketing</option><option>Business Consulting</option><option>Not sure</option></select></label>
 <label for="need">What do you need?<textarea id="need" name="need"></textarea></label>
 <p style="font-size:15px;margin:0">We save these details so that we can reply to your enquiry.</p><div class="err" id="err" role="alert"></div><button class="btn" type="submit" id="send">Send enquiry</button></form>
@@ -112,7 +112,7 @@ const io=new IntersectionObserver(e=>document.getElementById('wa').classList.tog
 const $=i=>document.getElementById(i);
 $('form').onsubmit=async e=>{e.preventDefault();if($('send').disabled)return;
 const n=$('name').value.trim(),m=$('mobile').value.trim(),w=$('need').value.trim(),ml=$('email').value.trim(),digits=m.replace(/\D/g,'');
-const bad=!n?['name','Enter your name.']:digits.length<10||digits.length>13?['mobile','Enter a mobile number with at least 10 digits.']:ml&&!/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(ml)?['email','Check the email address, or leave it empty.']:!w?['need','Write a line about what you need.']:null;
+const bad=!n?['name','Enter your name.']:digits.length<10||digits.length>13?['mobile','Enter a mobile number with at least 10 digits.']:!/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(ml)?['email',ml?'Check the email address.':'Enter your email address.']:!w?['need','Write a line about what you need.']:null;
 $('err').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return}
 const t=`Enquiry for ${$('dept').value}\nName: ${n}\nMobile: ${m}${ml?'\nEmail: '+ml:''}\n\n${w}`;
 $('msg').textContent=t;$('swa').href='https://wa.me/917487848585?text='+encodeURIComponent(t);
